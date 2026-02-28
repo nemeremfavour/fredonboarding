@@ -1,0 +1,129 @@
+/* Custom Scrollbar Styles */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Base Body Styles */
+body {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Navigation Links Active State */
+.active-nav-link {
+    background-color: rgba(56, 241, 123, 0.1) !important;
+    color: white !important;
+    border-right: 3px solid #38F17B;
+    border-radius: 0.5rem 0 0 0.5rem !important;
+}
+
+.active-nav-link div {
+    color: #38F17B !important;
+    text-shadow: 0 0 10px rgba(56, 241, 123, 0.4);
+}
+
+/* Input Auto-fill Overrides for Dark Mode */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active{
+    -webkit-box-shadow: 0 0 0 30px #15191A inset !important;
+    -webkit-text-fill-color: white !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Custom Table Styles */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th:first-child {
+    border-top-left-radius: 0.5rem;
+}
+
+th:last-child {
+    border-top-right-radius: 0.5rem;
+}
+
+tr:last-child td:first-child {
+    border-bottom-left-radius: 0.5rem;
+}
+
+tr:last-child td:last-child {
+    border-bottom-right-radius: 0.5rem;
+}
+
+/* Swing Animation */
+@keyframes swing {
+    20% { transform: rotate(15deg); }
+    40% { transform: rotate(-10deg); }
+    60% { transform: rotate(5deg); }
+    80% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.animate-swing {
+    transform-origin: top center;
+    animation: swing 1s ease-in-out;
+}
+
+/* Status Badges */
+.status-badge {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.status-badge::before {
+    content: '';
+    position: absolute;
+    left: 0.5em;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.status-active::before { background-color: #38F17B; box-shadow: 0 0 5px #38F17B; }
+.status-pending::before { background-color: #f59e0b; box-shadow: 0 0 5px #f59e0b; }
+.status-closed::before { background-color: #64748b; }
+
+/* View Transition Utility */
+.view-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+.view-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms, transform 300ms;
+}
